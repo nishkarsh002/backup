@@ -49,16 +49,7 @@ const AMBIENT_HEARTS = Array.from({ length: 16 }, (_, i) => ({
 
 type Stage = "hero" | "letter" | "finale";
 
-type AmbientHeart = {
-  id: number;
-  left: number;
-  delay: number;
-  duration: number;
-  size: number;
-  emoji: string;
-};
-
- = {
+type Burst = {
   id: number;
   particles: { dx: string; dy: string; delay: string; emoji: string }[];
 };
@@ -122,7 +113,7 @@ export default function Home() {
 
       {/* ambient hearts */}
       <div aria-hidden className="pointer-events-none fixed inset-0">
-        {ambientHearts.map((h) => (
+        {AMBIENT_HEARTS.map((h) => (
           <span
             key={h.id}
             className="absolute bottom-[-6vh] select-none"
