@@ -10,14 +10,27 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display, "Playfair Display", Georgia, serif);
+  --font-script: var(--font-script, "Segoe Script", cursive);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* ── floating hearts ─────────────────────────────────────── */
 @keyframes float-up {
   0% {
     transform: translateY(0) scale(1) rotate(0deg);
@@ -32,6 +45,22 @@ body {
   }
 }
 
+/* ── celebration burst ───────────────────────────────────── */
+@keyframes burst-out {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 0vw), var(--dy, -60vh)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* ── gentle motion ───────────────────────────────────────── */
 @keyframes sway {
   0%,
   100% {
@@ -72,17 +101,24 @@ body {
   }
 }
 
-@keyframes burst-out {
-  0% {
-    transform: translate(0, 0) scale(0.5);
-    opacity: 0;
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8);
   }
-  15% {
-    opacity: 1;
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
   }
   100% {
-    transform: translate(var(--dx, 0vw), var(--dy, -60vh)) scale(1.2);
-    opacity: 0;
+    background-position: 200% 50%;
   }
 }
 
@@ -96,4 +132,131 @@ body {
 
 .animate-heartbeat {
   animation: heartbeat 1.6s ease-in-out infinite;
+}
+
+/* ── envelope ────────────────────────────────────────────── */
+.envelope {
+  position: relative;
+  width: min(20rem, 78vw);
+  aspect-ratio: 8 / 5;
+  perspective: 1000px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.envelope:hover .env-flap {
+  transform: rotateX(28deg);
+}
+
+.envelope:hover .env-seal {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  background: linear-gradient(160deg, #f6b8b8, #e8939a);
+  box-shadow: 0 24px 60px -18px rgba(160, 38, 66, 0.55);
+}
+
+.env-front-left,
+.env-front-right {
+  position: absolute;
+  bottom: 0;
+  height: 62%;
+  width: 52%;
+  background: linear-gradient(200deg, #f9c6c6, #ef9fa6);
+  filter: drop-shadow(0 -2px 4px rgba(120, 30, 45, 0.12));
+}
+
+.env-front-left {
+  left: 0;
+  clip-path: polygon(0 100%, 0 0, 100% 100%);
+  border-bottom-left-radius: 0.75rem;
+}
+
+.env-front-right {
+  right: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  border-bottom-right-radius: 0.75rem;
+}
+
+.env-front-bottom {
+  position: absolute;
+  inset: 38% 0 0 0;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: linear-gradient(180deg, #f7bcbd, #eda3a8);
+}
+
+.env-letter {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 8%;
+  bottom: 16%;
+  border-radius: 0.5rem;
+  background: #fffdf6;
+  box-shadow: 0 6px 18px rgba(120, 30, 45, 0.18);
+  transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope.open .env-letter {
+  transform: translateY(-46%);
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  background: linear-gradient(180deg, #f2a9ad, #ea979e);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.6s ease;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.envelope.open .env-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  transition: transform 0.3s ease;
+  z-index: 5;
+}
+
+.envelope.open .env-seal {
+  opacity: 0;
+}
+
+/* ── paper card ──────────────────────────────────────────── */
+.paper {
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(255, 255, 255, 0.9), transparent),
+    linear-gradient(180deg, #fffdf5, #fdf6e9);
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 30px 60px -25px rgba(140, 40, 60, 0.35);
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #be3455, #e0577a, #be3455);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
 }
